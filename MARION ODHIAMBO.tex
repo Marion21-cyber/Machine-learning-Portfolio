@@ -1,0 +1,1718 @@
+
+\documentclass[12pt,a4paper]{report}
+
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{left=1.25in,right=1in,top=1in,bottom=1in}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+
+\hypersetup{
+	colorlinks=true,
+	linkcolor=black,
+	citecolor=black,
+	urlcolor=blue,
+	pdftitle={Mathematical Modeling and Analysis of Cholera Dynamics with Vaccination Using an SIR-V Model},
+	pdfauthor={Marion Akinyi}
+}
+
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0.15em}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\bibname}{References}
+
+
+\begin{document}
+	
+	\pagenumbering{roman}
+	\setcounter{page}{1}
+	
+	
+	\begin{titlepage}
+		\begin{center}
+			\vspace*{1cm}
+			
+			{\Large\bfseries MATHEMATICAL MODELING AND ANALYSIS OF CHOLERA DYNAMICS WITH VACCINATION USING AN SIR-V MODEL\par}
+			
+			\vspace{1.5cm}
+			
+			{\large SCHOOL OF SCIENCE\par}
+			
+			\vspace{1.5cm}
+			
+			\textbf{Name:} Marion Akinyi\\[0.3cm]
+			\textbf{Registration Number:} S084-01-1992/2023
+			
+			\vspace{1.5cm}
+			
+			
+			
+			\vfill
+			
+			A Research Proposal Submitted to the Department of Mathematics and Physical Sciences in Partial Fulfilment of the Requirements for the Degree in Mathematics and Modelling Processes.
+			
+			\vspace{1cm}
+			
+			September 2026
+			
+		\end{center}
+	\end{titlepage}
+	\setcounter{page}{2}
+	
+	
+	
+	\chapter*{Declaration and Approval}
+	\addcontentsline{toc}{chapter}{Declaration and Approval}
+	
+	\section*{Declaration by Student}
+	I declare that this research proposal is my original work and has not been submitted for a degree or examination in any other university.
+	
+	\vspace{1.5cm}
+	\noindent Signature: \hrulefill \hspace{0.5cm} Date: \hrulefill
+	
+	\vspace{0.5cm}
+	\noindent Marion Akinyi\\
+	S084-01-1992/2023
+	
+	\vspace{1.5cm}
+	\section*{Approval by Supervisor}
+	This research proposal has been submitted for examination with my approval as the university supervisor.
+	
+	\vspace{1.5cm}
+	\noindent Signature: \hrulefill \hspace{0.5cm} Date: \hrulefill
+	
+	\vspace{0.5cm}
+	\noindent Dr.\ Emmah Marigi
+	
+	\clearpage
+	
+	\chapter*{Abbreviations and Acronyms}
+	\addcontentsline{toc}{chapter}{Abbreviations and Acronyms}
+	
+	\begin{description}[leftmargin=3cm,style=nextline]
+		\item[DFE] Disease-Free Equilibrium
+		\item[EE] Endemic Equilibrium
+		\item[ODE] Ordinary Differential Equation
+		\item[OCV] Oral Cholera Vaccine
+		\item[$R_0$] Basic reproduction number in the absence of vaccination
+		\item[$\mathcal R_v$] Reproduction number under vaccination
+		\item[RK4] Fourth-Order Runge--Kutta Method
+		\item[SIR] Susceptible--Infected--Recovered
+		\item[SIR-V] Susceptible--Infected--Recovered--Vaccinated
+		\item[WASH] Water, Sanitation and Hygiene
+		\item[WHO] World Health Organization
+	\end{description}
+	
+	\clearpage
+	
+	\chapter*{List of Model Parameters}
+	\addcontentsline{toc}{chapter}{List of Model Parameters}
+	
+	\begin{longtable}{p{2.2cm}p{11cm}}
+		\toprule
+		\textbf{Parameter} & \textbf{Description}\\
+		\midrule
+		$\Omega$ & Recruitment rate of individuals into the susceptible compartment.\\
+		$\mu$ & Natural mortality rate across all population compartments.\\
+		$\alpha$ & Effective transmission rate of cholera infection.\\
+		$\nu$ & Vaccination rate applied to the susceptible population.\\
+		$\eta$ & Rate of waning vaccine-induced immunity.\\
+		$\beta$ & Recovery rate of infected individuals.\\
+		$\gamma$ & Rate of waning natural immunity after recovery.\\
+		
+		\bottomrule
+	\end{longtable}
+	
+	\tableofcontents
+	\clearpage
+	
+	
+	
+	\chapter*{Abstract}
+	\addcontentsline{toc}{chapter}{Abstract}
+	
+	Cholera is an acute diarrhoeal disease caused by the bacterium
+	\textit{Vibrio cholerae} and remains a public health concern in
+	many parts of the world, particularly in communities with
+	inadequate access to safe water, sanitation and hygiene. This
+	study focuses on the mathematical modelling and analysis of
+	cholera transmission dynamics using a deterministic
+	Susceptible-Infected-Recovered-Vaccinated (SIR-V) model.
+	The population is divided into four compartments: susceptible,
+	vaccinated, infected and recovered individuals. Susceptible
+	individuals move into the vaccinated compartment through
+	vaccination. Vaccinated individuals are assumed to be completely
+	protected against cholera infection while vaccine-induced
+	immunity is maintained. They return to the susceptible
+	compartment when this immunity wanes. Recovered individuals
+	also return to the susceptible compartment following the
+	loss of naturally acquired immunity.
+	
+	A system of nonlinear ordinary differential equations has been
+	formulated to describe the movement of individuals between
+	the compartments.We have established the disease-free
+	and endemic equilibrium points and investigate their local
+	stability. The basic reproduction number in the absence of
+	vaccination and the reproduction number under vaccination
+	has been derived to determine the conditions under which
+	cholera transmission can be controlled. Sensitivity analysis
+	has been conducted to identify the parameters that have the
+	greatest influence on disease transmission. 
+	
+	
+	\pagenumbering{arabic}
+	\setcounter{page}{1}
+	
+	\chapter{Introduction}
+	
+	\section{Background of the Study}
+	Cholera is an infectious disease caused by a bacterium
+	known as \textit{Vibrio cholerae}. The disease is mainly
+	transmitted through the consumption of food or water
+	contaminated with the faeces of infected individuals.
+	Poor environmental sanitation and inadequate access to
+	safe drinking water contribute to the spread of the
+	disease. Cholera can cause severe diarrhoea and
+	dehydration, particularly when treatment is delayed.
+	Without appropriate medical intervention, severe cases
+	can become life-threatening.
+	
+	Mathematical modelling plays an important role in
+	understanding the transmission dynamics of infectious
+	diseases. Different mathematical models have been
+	developed to describe how diseases spread within
+	populations and to assess possible control strategies.
+	
+	One of the commonly used compartmental models is the
+	Susceptible-Infected-Recovered (SIR) model. In this
+	model, the population is divided into three classes:
+	susceptible individuals, infected individuals and
+	recovered individuals. Susceptible individuals are
+	those who can acquire the infection, infected individuals
+	are those carrying and transmitting the disease, while
+	recovered individuals are those who have recovered from
+	the infection.
+	
+	Vaccination is an important intervention that can
+	reduce the number of susceptible individuals and
+	therefore reduce the spread of infectious diseases.
+	This study extends the SIR framework by incorporating
+	a vaccinated compartment to form an SIR-V model.
+	
+	The model considers temporary vaccine-induced immunity.
+	Vaccinated individuals are assumed to be completely
+	protected against infection while their vaccine-induced
+	immunity is maintained. They return to the susceptible
+	compartment when this immunity wanes. Recovered
+	individuals may also become susceptible again after
+	losing naturally acquired immunity.
+	
+	\section{Problem Statement}
+	
+	Although oral cholera vaccines are an important intervention,
+	cholera outbreaks continue to occur, particularly in communities
+	where access to safe water, sanitation and hygiene services is
+	limited. Vaccination can reduce the number of susceptible
+	individuals and may lower the potential for sustained
+	transmission. However, the effect of the vaccination rate on
+	cholera transmission needs to be examined mathematically.
+	
+	This study addresses this issue by formulating and analysing
+	an SIR-V model in which susceptible individuals move into a
+	vaccinated class through vaccination. Vaccinated individuals
+	are assumed to be completely protected against infection
+	while vaccine-induced immunity is maintained. However,
+	this immunity may wane, causing vaccinated individuals to
+	return to the susceptible compartment. The model will be
+	used to derive the reproduction number under vaccination,
+	determine equilibrium points, examine their stability and
+	establish the vaccination conditions required to reduce
+	cholera transmission.
+	
+	
+	\section{Objectives}
+	
+	\subsection{General Objective}
+	
+	To develop and analyse an SIR-V mathematical model to
+	investigate the dynamics of cholera transmission under
+	vaccination.
+	
+	\subsection{Specific Objectives}
+	
+	\begin{enumerate}
+		\item To formulate an SIR-V mathematical model for
+		cholera transmission incorporating vaccination and
+		waning vaccine-induced immunity.
+		
+		\item To determine the disease-free and endemic
+		equilibrium points and analyse their local stability.
+		
+		\item To assess the impact of vaccination on cholera
+		transmission dynamics.
+	\end{enumerate}
+	
+	
+	\section{Justification}
+	
+	Quantifying the influence of vaccination within a mathematical model can provide insight into the vaccination levels associated with reduced transmission. In particular, the reproduction number under vaccination provides a threshold for assessing whether infection can decline or whether transmission may persist. Such analysis can contribute to the mathematical understanding of vaccination as one component of cholera control. The model does not replace public-health measures such as safe water, sanitation, hygiene and timely treatment.
+	
+	
+	\section{Scope of the Study}
+	
+	The study focuses on a deterministic SIR-V model with four
+	human-population compartments: susceptible, vaccinated,
+	infected and recovered individuals. The model includes
+	recruitment, natural mortality in all compartments, infection
+	of susceptible individuals, vaccination, recovery, waning
+	vaccine-induced immunity and waning natural immunity.
+	Vaccinated individuals are assumed to be completely
+	protected against infection while vaccine-induced immunity
+	is maintained.
+	
+	The study examines positivity, boundedness, equilibrium
+	points, reproduction numbers, stability, sensitivity analysis
+	and numerical solutions.
+	
+	The model does not include an environmental bacterial
+	compartment, explicit contaminated-water or food dynamics,
+	age structure, spatial movement or disease-induced mortality.
+	Consequently, the model represents an effective transmission
+	process within a simplified population framework rather
+	than the full environmental transmission system of cholera.
+	
+	
+	\chapter{Literature Review}
+	
+	Mathematical models have been used to investigate the transmission dynamics of infectious diseases and to assess possible control strategies. Compartmental models are particularly useful because they describe how individuals move between epidemiological states over time.
+	
+	Mustapha (2024), as discussed in the proposal, considered the use of deterministic modelling to assess the impact of vaccination on cholera infection. The reviewed work reported that vaccination together with personal hygiene can contribute to controlling cholera transmission. Brhane (2024) considered a model involving bacterial growth, sanitation and vaccination and used a fourth-order Runge--Kutta numerical method. The reviewed findings indicated that changes in treatment and sanitation can influence the decline in infection.
+	
+	Xie (2017) examined cholera transmission in China and discussed the importance of immunisation coverage and environmental management, particularly drinking-water management. Onuorah (2022) used an SIRB-type framework to investigate immigration and control measures in cholera transmission in Uganda. The reviewed study highlighted the importance of control measures affecting transmission through environmental and other routes. Hidayati (2021) considered cholera transmission without vaccination using an SIR model and discussed conditions under which infection may disappear or persist. Kamuhanda (2018) examined disease-free and endemic equilibria in a compartmental disease model.
+	
+	The studies reviewed demonstrate the usefulness of mathematical modelling in understanding infectious-disease dynamics. They also indicate that cholera transmission is influenced by more than one factor, including vaccination, treatment, sanitation and environmental conditions. The present study focuses on a simplified SIR-V model to derive the effect of vaccination rate, permanent vaccine protection and waning vaccine-induced immunity on the reproduction number and equilibrium behaviour. Unlike models with an environmental bacterial compartment, the present model does not explicitly describe the aquatic reservoir or contaminated-water dynamics.
+	
+	
+	\chapter{Research Methodology}
+	
+	\section{Introduction}
+	
+	This chapter presents the formulation and mathematical analysis
+	of the SIR-V cholera model with vaccination, complete vaccine
+	protection and waning vaccine-induced immunity.
+	\section{Model Formulation}
+	
+	The total human population at time $t$ is divided into four mutually exclusive compartments:
+	
+	\begin{itemize}
+		\item $S(t)$: susceptible individuals who are not vaccinated and can contract cholera;
+		\item $V(t)$: vaccinated individuals with temporary vaccine-induced immunity;
+		\item $I(t)$: infected individuals capable of transmitting cholera within the model;
+		\item $R(t)$: recovered individuals with temporary naturally acquired immunity.
+	\end{itemize}
+	
+	The total population is given by
+	\begin{equation}
+		N(t)=S(t)+V(t)+I(t)+R(t).
+		\label{eq:totalpopulation}
+	\end{equation}
+	
+	\begin{figure}[H]
+		\centering
+		\begin{tikzpicture}[
+			>=Stealth,
+			compartment/.style={circle, draw=black, very thick, minimum size=1.45cm,
+				font=\large\bfseries, align=center},
+			flow/.style={->, thick},
+			mortality/.style={->, dashed, thick},
+			every node/.style={font=\small}
+			]
+			% Four compartments with ample separation.
+			\node[compartment, fill=blue!22] (S) at (0,0) {$S$};
+			\node[compartment, fill=green!30] (I) at (4.5,0) {$I$};
+			\node[compartment, fill=pink!40] (R) at (9,0) {$R$};
+			\node[compartment, fill=yellow!45] (V) at (0,-3.6) {$V$};
+			
+			% Infection and recovery flows.
+			\draw[flow] (S) -- node[above] {$\alpha SI$} (I);
+			\draw[flow] (I) -- node[above] {$\beta I$} (R);
+			
+			% S-to-V and V-to-S are deliberately separate, non-overlapping arrows.
+			\draw[flow] (S.south west) to[out=220,in=140,looseness=1.05]
+			node[left=2pt] {$\nu S$} (V.north west);
+			\draw[flow] (V.north east) to[out=40,in=230,looseness=1.05]
+			node[right=2pt] {$\eta V$} (S.south east);
+			
+			% Breakthrough infection from vaccinated individuals to infected class.
+			
+			
+			% Loss of natural immunity.
+			\draw[flow] (R.north west) to[out=135,in=45,looseness=1.15]
+			node[above] {$\gamma R$} (S.north east);
+			
+			% Recruitment and natural mortality from every compartment.
+			\draw[flow] (-1.8,0) -- node[above] {$\Omega$} (S.west);
+			\draw[mortality] (S.north) -- ++(0,1.15) node[above] {$\mu S$};
+			\draw[mortality] (I.north) -- ++(0,1.15) node[above] {$\mu I$};
+			\draw[mortality] (R.north) -- ++(0,1.15) node[above] {$\mu R$};
+			\draw[mortality] (V.south) -- ++(0,-1.05) node[below] {$\mu V$};
+		\end{tikzpicture}
+		\caption{Compartmental diagram of the SIR-V cholera model with complete vaccine protection and waning immunity.}
+		\label{fig:sirvdiagram}
+	\end{figure}
+	
+	
+	\section{Model Assumptions}
+	
+	The model is based on the following assumptions:
+	
+	\begin{enumerate}
+		\item The population is homogeneously mixed.
+		\item  Vaccinated individuals are completely protected against infection while vaccine-induced immunity lasts.
+		\item Vaccination is administered only to susceptible individuals.
+		\item Recruitment occurs only into the susceptible compartment.
+		\item Naturally acquired immunity is temporary.
+		Recovered individuals return to the susceptible
+		compartment once they lose it.
+		
+		\item Disease-induced mortality is not included.
+		
+		\item Natural mortality occurs uniformly across
+		all four population compartments.
+		
+		\item The model does not explicitly include an
+		environmental bacterial reservoir or separate
+		waterborne and person-to-person transmission routes.
+	\end{enumerate}
+	
+	\section{Derivation of the SIR-V Model Equations}
+	
+	
+	
+	\subsection{Susceptible Population}
+	
+	The susceptible population increases through recruitment
+	at rate $\Omega$, waning of vaccine-induced immunity at
+	rate $\eta V$, and waning of natural immunity at rate
+	$\gamma R$.
+	
+	It decreases through infection at rate $\alpha SI$,
+	vaccination at rate $\nu S$, and natural mortality at
+	rate $\mu S$. Therefore,
+	
+	\begin{equation}
+		\frac{dS}{dt}
+		=\Omega+\eta V+\gamma R-\alpha SI-\nu S-\mu S.
+	\end{equation}
+	
+	Collecting the terms involving $S$ gives
+	
+	\begin{equation}
+		\boxed{
+			\frac{dS}{dt}
+			=\Omega+\eta V+\gamma R-\alpha SI-(\mu+\nu)S.
+		}
+		\label{eq:S}
+	\end{equation}
+	
+	
+	\subsection{Vaccinated Population}
+	
+	Vaccinated individuals enter the compartment through vaccination of susceptible individuals at rate $\nu S$. They leave through waning vaccine-induced immunity at rate $\eta V$, and natural mortality at rate $\mu V$. Hence,
+	\begin{equation}
+		\frac{dV}{dt}=\nu S-\eta V-\mu V,
+	\end{equation}
+	so that
+	\begin{equation}
+		\boxed{\frac{dV}{dt}=\nu S-(\mu+\eta)V.}
+		\label{eq:V}
+	\end{equation}
+	
+	
+	\subsection{Infected Population}
+	
+	New infections enter the infected compartment from
+	susceptible individuals at rate $\alpha SI$.
+	
+	Infected individuals leave the compartment through
+	recovery at rate $\beta I$ and natural mortality at
+	rate $\mu I$.
+	
+	Therefore,
+	
+	\begin{equation}
+		\frac{dI}{dt}
+		=\alpha SI-\beta I-\mu I.
+	\end{equation}
+	
+	Collecting the terms involving $I$ gives
+	
+	\begin{equation}
+		\boxed{
+			\frac{dI}{dt}
+			=\alpha SI-(\mu+\beta)I.
+		}
+		\label{eq:I}
+	\end{equation}
+	
+	
+	\subsection{Recovered Population}
+	
+	Recovered individuals enter the compartment at rate $\beta I$. They leave through waning natural immunity at rate $\gamma R$ and natural mortality at rate $\mu R$. Thus,
+	\begin{equation}
+		\boxed{\frac{dR}{dt}=\beta I-(\mu+\gamma)R.}
+		\label{eq:R}
+	\end{equation}
+	
+	\subsection{Complete SIR-V System}
+	
+	the ode equations are as follows:
+	\begin{equation}
+		\boxed{\begin{aligned}
+				\frac{dS}{dt}&=\Omega+\eta V+\gamma R-\alpha SI-(\mu+\nu)S,\\
+				\frac{dV}{dt}&=\nu S-(\mu+\eta)V,\\
+				\frac{dI}{dt}&=\alpha SI-(\mu+\beta)I,\\
+				\frac{dR}{dt}&=\beta I-(\mu+\gamma)R.
+		\end{aligned}}
+		\label{eq:model}
+	\end{equation}
+	
+	
+	
+	\section{Model Properties}
+	
+	The model properties considered in this study include positivity and boundedness of solutions. We establish that solutions with non-negative initial conditions remain non-negative for all \(t\geq 0\). We also show that the total human population remains bounded within a biologically meaningful region.
+	
+	\section{Boundedness }
+	 Boundedness refers to the property of a system in which
+	 the population variables remain within finite limits over time. In this study, the analysis considers the susceptible, vaccinated, infected and recovered
+	 compartments to establish that the total human population remains bounded.. 
+	\begin{align}
+		\frac{dN}{dt}
+		&=\frac{dS}{dt}+\frac{dV}{dt}+\frac{dI}{dt}+\frac{dR}{dt}\\
+		&=\Omega-\mu S-\mu V-\mu I-\mu R.
+	\end{align}
+	Using $N=S+V+I+R$ gives
+	\begin{equation}
+		\boxed{\frac{dN}{dt}=\Omega-\mu N.}
+		\label{eq:N}
+	\end{equation}
+	
+	This is a first-order linear differential equation. Rearranging,
+	\begin{equation}
+		\frac{dN}{dt}+\mu N=\Omega.
+	\end{equation}
+	The integrating factor is
+	\begin{equation}
+		IF=e^{\int\mu\,dt}=e^{\mu t}.
+	\end{equation}
+	Multiplying by the integrating factor,
+	\begin{equation}
+		e^{\mu t}\frac{dN}{dt}+\mu Ne^{\mu t}=\Omega e^{\mu t}.
+	\end{equation}
+	The left-hand side is the derivative of $Ne^{\mu t}$, so
+	\begin{equation}
+		\frac{d}{dt}\left(Ne^{\mu t}\right)=\Omega e^{\mu t}.
+	\end{equation}
+	Integrating,
+	\begin{equation}
+		Ne^{\mu t}=\frac{\Omega}{\mu}e^{\mu t}+C.
+	\end{equation}
+	Hence,
+	\begin{equation}
+		N(t)=\frac{\Omega}{\mu}+Ce^{-\mu t}.
+	\end{equation}
+	Applying $N(0)=N_0$ gives $C=N_0-\Omega/\mu$. Therefore,
+	\begin{equation}
+		\boxed{
+			N(t)=\frac{\Omega}{\mu}
+			+\left(N_0-\frac{\Omega}{\mu}\right)e^{-\mu t}.
+		}
+		\label{eq:Nsolution}
+	\end{equation}
+	
+	It follows that
+	\begin{equation}
+		\lim_{t\to\infty}N(t)=\frac{\Omega}{\mu}.
+	\end{equation}
+	For non-negative initial populations, equation \eqref{eq:Nsolution} implies
+	\begin{equation}
+		N(t)\leq \max\left\{N_0,\frac{\Omega}{\mu}\right\}.
+	\end{equation}
+
+
+\subsection{Positivity of Solutions}
+
+The proposed SIR-V model is required to have non-negative
+solutions for all $t\geq 0$, provided that the initial
+conditions are non-negative. This ensures that the population
+compartments remain biologically meaningful.
+
+Consider the system
+\[
+\begin{aligned}
+	\frac{dS}{dt} &= \Omega+\eta V+\gamma R
+	-\alpha SI-(\mu+\nu)S,\\
+	\frac{dV}{dt} &= \nu S-(\mu+\eta)V,\\
+	\frac{dI}{dt} &= \alpha SI-(\mu+\beta)I,\\
+	\frac{dR}{dt} &= \beta I-(\mu+\gamma)R.
+\end{aligned}
+\]
+
+Let the initial conditions be
+\[
+S(0)\geq0,\quad V(0)\geq0,\quad
+I(0)\geq0,\quad R(0)\geq0.
+\]
+
+We show that each population compartment remains
+non-negative for all $t\geq0$.
+
+\textbf{1. Positivity of the susceptible population $S(t)$}
+
+The susceptible equation can be written as
+\[
+\frac{dS}{dt}+(\alpha I+\mu+\nu)S
+=\Omega+\eta V+\gamma R.
+\]
+
+The integrating factor is
+\[
+IF=e^{\int_0^t(\alpha I(u)+\mu+\nu)\,du}.
+\]
+
+Multiplying throughout by the integrating factor
+and integrating gives
+\[
+\begin{aligned}
+	S(t)={}&S(0)e^{-\int_0^t(\alpha I(u)+\mu+\nu)\,du}\\
+	&+\int_0^t[\Omega+\eta V(s)+\gamma R(s)]
+	e^{-\int_s^t(\alpha I(u)+\mu+\nu)\,du}\,ds.
+\end{aligned}
+\]
+
+Since the exponential terms are positive and
+$\Omega,\eta,\gamma$ are non-negative, the expression
+is non-negative whenever $V(s)$ and $R(s)$ are
+non-negative.
+
+\textbf{2. Positivity of the vaccinated population $V(t)$}
+
+The vaccinated equation can be written as
+\[
+\frac{dV}{dt}+(\mu+\eta)V=\nu S.
+\]
+
+The integrating factor is
+\[
+IF=e^{(\mu+\eta)t}.
+\]
+
+Multiplying throughout and integrating gives
+\[
+V(t)=V(0)e^{-(\mu+\eta)t}
++\nu\int_0^t S(s)e^{-(\mu+\eta)(t-s)}\,ds.
+\]
+
+Since the exponential terms are positive and
+$\nu\geq0$, the expression is non-negative whenever
+$S(s)\geq0$.
+
+\textbf{3. Positivity of the infected population $I(t)$}
+
+The infected equation can be written as
+\[
+\frac{dI}{dt}
+=[\alpha S-(\mu+\beta)]I.
+\]
+
+Separating variables and integrating gives
+\[
+I(t)=I(0)\exp\left\{
+\int_0^t[\alpha S(s)-(\mu+\beta)]\,ds
+\right\}.
+\]
+
+Since the exponential function is always positive
+and $I(0)\geq0$, it follows that
+\[
+I(t)\geq0.
+\]
+
+\textbf{4. Positivity of the recovered population $R(t)$}
+
+The recovered equation can be written as
+\[
+\frac{dR}{dt}+(\mu+\gamma)R=\beta I.
+\]
+
+The integrating factor is
+\[
+IF=e^{(\mu+\gamma)t}.
+\]
+
+Multiplying throughout and integrating gives
+\[
+R(t)=R(0)e^{-(\mu+\gamma)t}
++\beta\int_0^t I(s)e^{-(\mu+\gamma)(t-s)}\,ds.
+\]
+
+Since $I(s)\geq0$, $\beta\geq0$ and the
+exponential terms are positive, it follows that
+\[
+R(t)\geq0.
+\]
+
+\textbf{Conclusion}
+
+The expressions for $S(t)$ and $V(t)$ depend on
+each other, so their non-negativity must not be
+assumed independently. To complete the argument,
+suppose that a solution starting in the non-negative
+region could leave that region. There would then
+be a first time at which one or more compartments
+reached zero before becoming negative.
+
+At that first boundary time, all compartments are
+still non-negative. The derivatives at the boundaries
+are
+\[
+\begin{aligned}
+	S=0:\quad &\frac{dS}{dt}
+	=\Omega+\eta V+\gamma R\geq0,\\
+	V=0:\quad &\frac{dV}{dt}=\nu S\geq0,\\
+	I=0:\quad &\frac{dI}{dt}=0,\\
+	R=0:\quad &\frac{dR}{dt}=\beta I\geq0.
+\end{aligned}
+\]
+
+Thus, none of the compartments can cross from
+the non-negative region into negative values.
+The standard invariance theorem for differential
+equations therefore guarantees that all four
+compartments remain non-negative for all $t\geq0$.
+
+Hence,
+\[
+S(t)\geq0,\quad V(t)\geq0,\quad
+I(t)\geq0,\quad R(t)\geq0,
+\qquad t\geq0.
+\]
+
+Therefore, the non-negative region
+\[
+\mathbb{R}_+^4=
+\left\{(S,V,I,R)\in\mathbb{R}^4:
+S,V,I,R\geq0\right\}
+\]
+is positively invariant under the proposed SIR-V model.
+
+	\subsection{Disease-Free Equilibrium Point (DFE)}
+	
+	The disease-free equilibrium $(E_0)$ is a point at which
+	the disease is absent from the population. Hence,
+	
+	\[
+	I=0.
+	\]
+	
+	At equilibrium, all derivatives are equal to zero.
+	
+	\textbf{Susceptible population:}
+	
+	Setting $\frac{dS}{dt}=0$ gives
+	
+	\[
+	0=\Omega+\eta V+\gamma R-\alpha SI-(\mu+\nu)S.
+	\]
+	
+	Substituting $I=0$ and $R=0$ gives
+	
+	\[
+	0=\Omega+\eta V-(\mu+\nu)S.
+	\]
+	
+	Rearranging,
+	
+	\[
+	S=\frac{\Omega+\eta V}{\mu+\nu}.
+	\tag{1}
+	\]
+	
+	\textbf{Vaccinated population:}
+	
+	Setting $\frac{dV}{dt}=0$ gives
+	
+	\[
+	0=\nu S-(\mu+\eta)V.
+	\]
+	
+	Therefore,
+	
+	\[
+	V=\frac{\nu S}{\mu+\eta}.
+	\tag{2}
+	\]
+	
+	Substituting equation (2) into equation (1),
+	
+	\[
+	S=\frac{\Omega+\eta\left(\frac{\nu S}{\mu+\eta}\right)}
+	{\mu+\nu}.
+	\]
+	
+	Multiplying both sides by $\mu+\nu$,
+	
+	\[
+	(\mu+\nu)S
+	=\Omega+\frac{\eta\nu S}{\mu+\eta}.
+	\]
+	
+	Multiplying throughout by $\mu+\eta$,
+	
+	\[
+	(\mu+\nu)(\mu+\eta)S
+	=\Omega(\mu+\eta)+\eta\nu S.
+	\]
+	
+	Collecting the terms involving $S$,
+	
+	\[
+	[(\mu+\nu)(\mu+\eta)-\eta\nu]S
+	=\Omega(\mu+\eta).
+	\]
+	
+	Expanding,
+	
+	\[
+	\mu(\mu+\eta+\nu)S
+	=\Omega(\mu+\eta).
+	\]
+	
+	Hence,
+	
+	\[
+	\boxed{
+		S_0=\frac{\Omega(\mu+\eta)}
+		{\mu(\mu+\eta+\nu)}.
+	}
+	\]
+	
+	Substituting into equation (2),
+	
+	\[
+	V_0=\frac{\nu}{\mu+\eta}
+	\left(\frac{\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)}\right).
+	\]
+	
+	Therefore,
+	
+	\[
+	\boxed{
+		V_0=\frac{\Omega\nu}
+		{\mu(\mu+\eta+\nu)}.
+	}
+	\]
+	
+	\textbf{Infected population:}
+	
+	Setting $\frac{dI}{dt}=0$ gives
+	
+	\[
+	0=\alpha SI-(\mu+\beta)I.
+	\]
+	
+	At the disease-free equilibrium, $I=0$. Thus,
+	
+	\[
+	I_0=0.
+	\]
+	
+	\textbf{Recovered population:}
+	
+	Setting $\frac{dR}{dt}=0$ gives
+	
+	\[
+	0=\beta I-(\mu+\gamma)R.
+	\]
+	
+	Since $I=0$,
+	
+	\[
+	0=-(\mu+\gamma)R.
+	\]
+	
+	Therefore,
+	
+	\[
+	R_0=0.
+	\]
+	
+	Consequently, the disease-free equilibrium is
+	
+	\[
+	\boxed{
+		E_0=(S_0,V_0,I_0,R_0).
+	}
+	\]
+	
+	Substituting the expressions obtained above,
+	
+	\[
+	\boxed{
+		E_0=
+		\left(
+		\frac{\Omega(\mu+\eta)}
+		{\mu(\mu+\eta+\nu)},
+		\frac{\Omega\nu}
+		{\mu(\mu+\eta+\nu)},
+		0,
+		0
+		\right).
+	}
+	\]
+	
+	\subsection{Endemic Equilibrium}
+	The endemic equilibrium represents a state in which
+	cholera persists in the population. At this equilibrium,
+	$I^*>0$. Let
+	\[
+	E_1=(S^*,V^*,I^*,R^*).
+	\]
+	Setting all derivatives equal to zero gives
+	\[
+	0=\Omega+\eta V^*+\gamma R^*
+	-\alpha S^*I^*-(\mu+\nu)S^*,
+	\tag{3.7}
+	\]
+	\[
+	0=\nu S^*-(\mu+\eta)V^*,
+	\tag{3.8}
+	\]
+	\[
+	0=\alpha S^*I^*-(\mu+\beta)I^*,
+	\tag{3.9}
+	\]
+	\[
+	0=\beta I^*-(\mu+\gamma)R^*.
+	\tag{3.10}
+	\]
+	
+	\subsubsection*{Determination of $S^*$}
+	From equation (3.9),
+	\[
+	0=I^*[\alpha S^*-(\mu+\beta)].
+	\]
+	Since $I^*>0$, division by $I^*$ gives
+	\[
+	\alpha S^*-(\mu+\beta)=0.
+	\]
+	Thus,
+	\[
+	\boxed{S^*=\frac{\mu+\beta}{\alpha}.}
+	\tag{3.11}
+	\]
+	
+	\subsubsection*{Determination of $V^*$}
+	From equation (3.8),
+	\[
+	\nu S^*=(\mu+\eta)V^*.
+	\]
+	Therefore,
+	\[
+	V^*=\frac{\nu S^*}{\mu+\eta}.
+	\]
+	Substituting equation (3.11),
+	\[
+	\boxed{
+		V^*=\frac{\nu(\mu+\beta)}
+		{\alpha(\mu+\eta)}.
+	}
+	\tag{3.12}
+	\]
+	
+	\subsubsection*{Determination of $R^*$}
+	From equation (3.10),
+	\[
+	\beta I^*=(\mu+\gamma)R^*.
+	\]
+	Therefore,
+	\[
+	\boxed{R^*=\frac{\beta I^*}{\mu+\gamma}.}
+	\tag{3.13}
+	\]
+	
+	\subsubsection*{Determination of $I^*$}
+	Substitute equations (3.11)--(3.13) into equation (3.7):
+	\[
+	0=\Omega+\eta V^*+\gamma R^*
+	-\alpha S^*I^*-(\mu+\nu)S^*.
+	\]
+	Since $\alpha S^*=\mu+\beta$,
+	\[
+	0=\Omega+\eta V^*+\gamma R^*
+	-(\mu+\beta)I^*-(\mu+\nu)S^*.
+	\]
+	Substituting the expressions for $V^*$, $R^*$ and $S^*$,
+	\[
+	\begin{aligned}
+		0={}&\Omega+
+		\frac{\eta\nu(\mu+\beta)}{\alpha(\mu+\eta)}
+		+\frac{\gamma\beta I^*}{\mu+\gamma}\\
+		&-(\mu+\beta)I^*
+		-\frac{(\mu+\nu)(\mu+\beta)}{\alpha}.
+	\end{aligned}
+	\]
+	Move the terms involving $I^*$ to one side:
+	\[
+	\begin{aligned}
+		\left[(\mu+\beta)
+		-\frac{\gamma\beta}{\mu+\gamma}\right]I^*
+		={}&\Omega+
+		\frac{\eta\nu(\mu+\beta)}{\alpha(\mu+\eta)}\\
+		&-\frac{(\mu+\nu)(\mu+\beta)}{\alpha}.
+	\end{aligned}
+	\]
+	Simplifying the coefficient of $I^*$,
+	\[
+	\begin{aligned}
+		(\mu+\beta)-\frac{\gamma\beta}{\mu+\gamma}
+		&=\frac{(\mu+\beta)(\mu+\gamma)-\gamma\beta}
+		{\mu+\gamma}\\
+		&=\frac{\mu^2+\mu\beta+\mu\gamma+\beta\gamma-\beta\gamma}
+		{\mu+\gamma}\\
+		&=\frac{\mu(\mu+\beta+\gamma)}{\mu+\gamma}.
+	\end{aligned}
+	\]
+	The right-hand side becomes
+	\[
+	\begin{aligned}
+		&\Omega+
+		\frac{\eta\nu(\mu+\beta)}{\alpha(\mu+\eta)}
+		-\frac{(\mu+\nu)(\mu+\beta)}{\alpha}\\
+		&=\Omega+
+		\frac{(\mu+\beta)}{\alpha(\mu+\eta)}
+		\left[\eta\nu-(\mu+\nu)(\mu+\eta)\right]\\
+		&=\Omega-
+		\frac{\mu(\mu+\beta)(\mu+\eta+\nu)}
+		{\alpha(\mu+\eta)}.
+	\end{aligned}
+	\]
+	Consequently,
+	\[
+	I^*=
+	\frac{\mu+\gamma}{\mu(\mu+\beta+\gamma)}
+	\left[
+	\Omega-
+	\frac{\mu(\mu+\beta)(\mu+\eta+\nu)}
+	{\alpha(\mu+\eta)}
+	\right].
+	\]
+	
+	The reproduction number under vaccination, derived
+	below, is
+	\[
+	\mathcal R_v=
+	\frac{\alpha\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)(\mu+\beta)}.
+	\]
+	Rearranging this expression gives
+	\[
+	\frac{\mu(\mu+\beta)(\mu+\eta+\nu)}
+	{\alpha(\mu+\eta)}
+	=\frac{\Omega}{\mathcal R_v}.
+	\]
+	Substituting,
+	\[
+	I^*=
+	\frac{\mu+\gamma}{\mu(\mu+\beta+\gamma)}
+	\left(\Omega-\frac{\Omega}{\mathcal R_v}\right).
+	\]
+	Taking $\Omega$ as a common factor,
+	\[
+	\boxed{
+		I^*=
+		\frac{\Omega(\mu+\gamma)}
+		{\mu(\mu+\beta+\gamma)}
+		\left(\frac{\mathcal R_v-1}{\mathcal R_v}\right).
+	}
+	\tag{3.14}
+	\]
+	Using equation (3.13),
+	\[
+	R^*=\frac{\beta}{\mu+\gamma}
+	\left[
+	\frac{\Omega(\mu+\gamma)}
+	{\mu(\mu+\beta+\gamma)}
+	\left(\frac{\mathcal R_v-1}{\mathcal R_v}\right)
+	\right].
+	\]
+	Thus,
+	\[
+	\boxed{
+		R^*=
+		\frac{\beta\Omega}{\mu(\mu+\beta+\gamma)}
+		\left(\frac{\mathcal R_v-1}{\mathcal R_v}\right).
+	}
+	\tag{3.15}
+	\]
+	The endemic equilibrium is
+	\[
+	\boxed{E_1=(S^*,V^*,I^*,R^*)}
+	\]
+	where
+	\[
+	\boxed{
+		\begin{aligned}
+			S^*&=\frac{\mu+\beta}{\alpha},\\
+			V^*&=\frac{\nu(\mu+\beta)}{\alpha(\mu+\eta)},\\
+			I^*&=\frac{\Omega(\mu+\gamma)}
+			{\mu(\mu+\beta+\gamma)}
+			\left(\frac{\mathcal R_v-1}{\mathcal R_v}\right),\\
+			R^*&=\frac{\beta\Omega}{\mu(\mu+\beta+\gamma)}
+			\left(\frac{\mathcal R_v-1}{\mathcal R_v}\right).
+		\end{aligned}
+	}
+	\]
+	For this equilibrium to be biologically feasible,
+	$I^*>0$, which requires
+	\[
+	\boxed{\mathcal R_v>1.}
+	\]
+	
+	\subsection{Basic Reproduction Number without Vaccination}
+	In the absence of vaccination, set
+	\[
+	\nu=0.
+	\]
+	At the disease-free equilibrium, the susceptible
+	population is obtained from
+	\[
+	0=\Omega-\mu S_0.
+	\]
+	Therefore,
+	\[
+	S_0=\frac{\Omega}{\mu}.
+	\]
+	The infected equation is
+	\[
+	I'=\alpha SI-(\mu+\beta)I.
+	\]
+	The rate of new infections is
+	\[
+	\mathcal F=\alpha SI,
+	\]
+	and the rate of transfer out of the infected
+	compartment is
+	\[
+	\mathcal V=(\mu+\beta)I.
+	\]
+	Since there is only one infected compartment, the
+	new-infection and transition matrices are
+	\[
+	F=[\alpha S_0],
+	\qquad
+	V=[\mu+\beta].
+	\]
+	The next-generation matrix is
+	\[
+	G=FV^{-1}.
+	\]
+	Substituting the matrices,
+	\[
+	G=[\alpha S_0]\left[\frac{1}{\mu+\beta}\right]
+	=\left[\frac{\alpha S_0}{\mu+\beta}\right].
+	\]
+	Using $S_0=\Omega/\mu$,
+	\[
+	G=
+	\left[
+	\frac{\alpha\Omega}{\mu(\mu+\beta)}
+	\right].
+	\]
+	This is a $1\times1$ matrix. Its only eigenvalue is
+	its only entry. Hence, the basic reproduction number
+	in the absence of vaccination is
+	\[
+	\boxed{
+		\mathcal R_0=
+		\frac{\alpha\Omega}{\mu(\mu+\beta)}.
+	}
+	\]
+	
+	\subsection{Reproduction Number under Vaccination}
+	Under vaccination, the susceptible population at
+	the disease-free equilibrium is
+	\[
+	S_0=\frac{\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)}.
+	\]
+	The new infection and transfer terms remain
+	\[
+	\mathcal F=\alpha SI,
+	\qquad
+	\mathcal V=(\mu+\beta)I.
+	\]
+	Therefore, the corresponding matrices are
+	\[
+	F=[\alpha S_0],
+	\qquad
+	V=[\mu+\beta].
+	\]
+	The next-generation matrix is
+	\[
+	G=FV^{-1}
+	=\left[\frac{\alpha S_0}{\mu+\beta}\right].
+	\]
+	Its only eigenvalue is its only entry. Thus,
+	\[
+	\mathcal R_v=\frac{\alpha S_0}{\mu+\beta}.
+	\]
+	Substituting the vaccinated disease-free susceptible
+	population,
+	\[
+	\mathcal R_v=
+	\frac{\alpha}{\mu+\beta}
+	\left[
+	\frac{\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)}
+	\right].
+	\]
+	Therefore,
+	\[
+	\boxed{
+		\mathcal R_v=
+		\frac{\alpha\Omega(\mu+\eta)}
+		{\mu(\mu+\eta+\nu)(\mu+\beta)}.
+	}
+	\]
+	Since
+	\[
+	\mathcal R_0=\frac{\alpha\Omega}{\mu(\mu+\beta)},
+	\]
+	we obtain
+	\[
+	\boxed{
+		\mathcal R_v=
+		\mathcal R_0
+		\left(\frac{\mu+\eta}{\mu+\eta+\nu}\right).
+	}
+	\]
+	Vaccination reduces the reproduction number by
+	reducing the susceptible population at the
+	disease-free equilibrium. The threshold for
+	disease control is
+	\[
+	\boxed{\mathcal R_v<1.}
+	\]
+	
+	\section{Stability Analysis of Equilibrium Points}
+	The local stability of the equilibrium points is
+	investigated using the Jacobian matrix of the system.
+	Write the model as
+	\[
+	\begin{aligned}
+		f_1&=\Omega+\eta V+\gamma R-\alpha SI-(\mu+\nu)S,\\
+		f_2&=\nu S-(\mu+\eta)V,\\
+		f_3&=\alpha SI-(\mu+\beta)I,\\
+		f_4&=\beta I-(\mu+\gamma)R.
+	\end{aligned}
+	\]
+	The Jacobian is
+	\[
+	J=
+	\begin{pmatrix}
+		\frac{\partial f_1}{\partial S}&
+		\frac{\partial f_1}{\partial V}&
+		\frac{\partial f_1}{\partial I}&
+		\frac{\partial f_1}{\partial R}\\
+		\frac{\partial f_2}{\partial S}&
+		\frac{\partial f_2}{\partial V}&
+		\frac{\partial f_2}{\partial I}&
+		\frac{\partial f_2}{\partial R}\\
+		\frac{\partial f_3}{\partial S}&
+		\frac{\partial f_3}{\partial V}&
+		\frac{\partial f_3}{\partial I}&
+		\frac{\partial f_3}{\partial R}\\
+		\frac{\partial f_4}{\partial S}&
+		\frac{\partial f_4}{\partial V}&
+		\frac{\partial f_4}{\partial I}&
+		\frac{\partial f_4}{\partial R}
+	\end{pmatrix}.
+	\]
+	The partial derivatives are
+	\[
+	\begin{aligned}
+		&\frac{\partial f_1}{\partial S}=-\alpha I-\mu-\nu,
+		&&\frac{\partial f_1}{\partial V}=\eta,\\
+		&\frac{\partial f_1}{\partial I}=-\alpha S,
+		&&\frac{\partial f_1}{\partial R}=\gamma,\\
+		&\frac{\partial f_2}{\partial S}=\nu,
+		&&\frac{\partial f_2}{\partial V}=-(\mu+\eta),\\
+		&\frac{\partial f_2}{\partial I}=0,
+		&&\frac{\partial f_2}{\partial R}=0,\\
+		&\frac{\partial f_3}{\partial S}=\alpha I,
+		&&\frac{\partial f_3}{\partial V}=0,\\
+		&\frac{\partial f_3}{\partial I}=\alpha S-\mu-\beta,
+		&&\frac{\partial f_3}{\partial R}=0,\\
+		&\frac{\partial f_4}{\partial S}=0,
+		&&\frac{\partial f_4}{\partial V}=0,\\
+		&\frac{\partial f_4}{\partial I}=\beta,
+		&&\frac{\partial f_4}{\partial R}=-(\mu+\gamma).
+	\end{aligned}
+	\]
+	Hence,
+	\[
+	\boxed{
+		J=
+		\begin{pmatrix}
+			-\alpha I-\mu-\nu&\eta&-\alpha S&\gamma\\
+			\nu&-\mu-\eta&0&0\\
+			\alpha I&0&\alpha S-\mu-\beta&0\\
+			0&0&\beta&-\mu-\gamma
+		\end{pmatrix}.
+	}
+	\]
+	
+	\subsection{Local Stability of the Disease-Free Equilibrium}
+	At the disease-free equilibrium,
+	\[
+	E_0=(S_0,V_0,0,0).
+	\]
+	Substituting $I=0$ and $S=S_0$ into the Jacobian gives
+	\[
+	J(E_0)=
+	\begin{pmatrix}
+		-\mu-\nu&\eta&-\alpha S_0&\gamma\\
+		\nu&-\mu-\eta&0&0\\
+		0&0&\alpha S_0-\mu-\beta&0\\
+		0&0&\beta&-\mu-\gamma
+	\end{pmatrix}.
+	\]
+	The characteristic equation is
+	\[
+	\det(zI-J(E_0))=0.
+	\]
+	The matrix is block triangular, so its characteristic
+	polynomial factors as
+	\[
+	\begin{aligned}
+		&\left[z^2+(2\mu+\eta+\nu)z
+		+\mu(\mu+\eta+\nu)\right]\\
+		&\qquad\times
+		[z-(\alpha S_0-\mu-\beta)](z+\mu+\gamma)=0.
+	\end{aligned}
+	\]
+	The quadratic factor has positive coefficients.
+	Its roots have negative real parts because
+	\[
+	2\mu+\eta+\nu>0,\qquad
+	\mu(\mu+\eta+\nu)>0.
+	\]
+	Another eigenvalue is
+	\[
+	z_4=-(\mu+\gamma)<0.
+	\]
+	The remaining eigenvalue is
+	\[
+	z_I=\alpha S_0-(\mu+\beta).
+	\]
+	Since
+	\[
+	\mathcal R_v=\frac{\alpha S_0}{\mu+\beta},
+	\]
+	we obtain
+	\[
+	z_I=(\mu+\beta)(\mathcal R_v-1).
+	\]
+	Therefore:
+	\begin{itemize}
+		\item If $\mathcal R_v<1$, then $z_I<0$ and
+		all eigenvalues have negative real parts.
+		The disease-free equilibrium is locally
+		asymptotically stable.
+		\item If $\mathcal R_v>1$, then $z_I>0$ and
+		the disease-free equilibrium is unstable.
+		\item If $\mathcal R_v=1$, one eigenvalue is zero,
+		and linearisation alone does not establish
+		asymptotic stability.
+	\end{itemize}
+	Hence,
+	\[
+	\boxed{
+		E_0\text{ is locally asymptotically stable if }
+		\mathcal R_v<1.
+	}
+	\]
+	
+	\subsection{Stability of the Endemic Equilibrium}
+	The endemic equilibrium exists when $\mathcal R_v>1$.
+	Its local stability is investigated by evaluating
+	the Jacobian at $E_1=(S^*,V^*,I^*,R^*)$:
+	\[
+	J(E_1)=
+	\begin{pmatrix}
+		-\alpha I^*-\mu-\nu&\eta&-\alpha S^*&\gamma\\
+		\nu&-\mu-\eta&0&0\\
+		\alpha I^*&0&\alpha S^*-\mu-\beta&0\\
+		0&0&\beta&-\mu-\gamma
+	\end{pmatrix}.
+	\]
+	At the endemic equilibrium,
+	\[
+	\alpha S^*=\mu+\beta.
+	\]
+	Thus,
+	\[
+	J(E_1)=
+	\begin{pmatrix}
+		-\alpha I^*-\mu-\nu&\eta&-(\mu+\beta)&\gamma\\
+		\nu&-\mu-\eta&0&0\\
+		\alpha I^*&0&0&0\\
+		0&0&\beta&-\mu-\gamma
+	\end{pmatrix}.
+	\]
+	For compactness, define
+	\[
+	a=\alpha I^*+\mu+\nu,\quad
+	b=\mu+\eta,\quad c=\mu+\gamma,
+	\]
+	\[
+	d=\alpha S^*=\mu+\beta,\quad q=\alpha I^*.
+	\]
+	The characteristic equation is
+	\[
+	\det(zI-J(E_1))=0,
+	\]
+	which gives
+	\[
+	P(z)=z^4+A_1z^3+A_2z^2+A_3z+A_4=0,
+	\]
+	where
+	\[
+	\begin{aligned}
+		A_1&=a+b+c,\\
+		A_2&=ab+ac+bc+dq-\eta\nu,\\
+		A_3&=abc+bdq-\beta\gamma q+cdq-c\eta\nu,\\
+		A_4&=bcdq-b\beta\gamma q.
+	\end{aligned}
+	\]
+	The Routh--Hurwitz conditions for all roots to
+	have negative real parts are
+	\[
+	A_1>0,\quad A_2>0,\quad A_3>0,\quad A_4>0,
+	\]
+	\[
+	A_1A_2>A_3,
+	\]
+	and
+	\[
+	A_1A_2A_3>A_3^2+A_1^2A_4.
+	\]
+	These conditions will be evaluated using the
+	model parameter values and the endemic equilibrium
+	before concluding that the endemic equilibrium is
+	locally asymptotically stable. Stability is not
+	assumed without checking these conditions.
+	
+	\section{Critical Vaccination Rate}
+	The critical vaccination rate is the vaccination
+	rate at which the reproduction number under
+	vaccination is equal to one. Recall that
+	\[
+	\mathcal R_v=
+	\mathcal R_0
+	\left(\frac{\mu+\eta}{\mu+\eta+\nu}\right).
+	\]
+	At the critical vaccination rate $\nu_c$,
+	\[
+	\mathcal R_v=1.
+	\]
+	Therefore,
+	\[
+	1=\mathcal R_0
+	\left(\frac{\mu+\eta}{\mu+\eta+\nu_c}\right).
+	\]
+	Multiplying both sides by $\mu+\eta+\nu_c$,
+	\[
+	\mu+\eta+\nu_c=\mathcal R_0(\mu+\eta).
+	\]
+	Rearranging,
+	\[
+	\nu_c=\mathcal R_0(\mu+\eta)-(\mu+\eta).
+	\]
+	Taking $(\mu+\eta)$ as a common factor,
+	\[
+	\boxed{\nu_c=(\mu+\eta)(\mathcal R_0-1).}
+	\]
+	If $\mathcal R_0>1$, vaccination at a rate greater
+	than $\nu_c$ gives $\mathcal R_v<1$. If
+	$\mathcal R_0=1$, the threshold is $\nu_c=0$.
+	If $\mathcal R_0<1$, the reproduction number is
+	already below one without vaccination, so no
+	positive threshold is required.
+	
+	\section{Sensitivity Analysis}
+	Sensitivity analysis will be conducted to determine
+	how changes in model parameters influence the
+	reproduction number under vaccination.
+	
+	The normalised forward sensitivity index of
+	$\mathcal R_v$ with respect to a parameter $p$ is
+	defined by
+	\[
+	\Upsilon_p^{\mathcal R_v}
+	=\frac{\partial\mathcal R_v}{\partial p}
+	\frac{p}{\mathcal R_v}.
+	\]
+	The reproduction number is
+	\[
+	\mathcal R_v=
+	\frac{\alpha\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)(\mu+\beta)}.
+	\]
+	
+	\subsection{Sensitivity with Respect to $\alpha$}
+	Differentiating with respect to $\alpha$,
+	\[
+	\frac{\partial\mathcal R_v}{\partial\alpha}
+	=
+	\frac{\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)(\mu+\beta)}.
+	\]
+	Since this derivative equals $\mathcal R_v/\alpha$,
+	\[
+	\Upsilon_\alpha^{\mathcal R_v}
+	=\frac{\mathcal R_v}{\alpha}
+	\frac{\alpha}{\mathcal R_v}=1.
+	\]
+	Therefore,
+	\[
+	\boxed{\Upsilon_\alpha^{\mathcal R_v}=1.}
+	\]
+	A one-percent increase in the transmission
+	coefficient produces a one-percent increase in
+	the reproduction number.
+	
+	\subsection{Sensitivity with Respect to $\Omega$}
+	Differentiating,
+	\[
+	\frac{\partial\mathcal R_v}{\partial\Omega}
+	=
+	\frac{\alpha(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)(\mu+\beta)}
+	=\frac{\mathcal R_v}{\Omega}.
+	\]
+	Thus,
+	\[
+	\boxed{\Upsilon_\Omega^{\mathcal R_v}=1.}
+	\]
+	A one-percent increase in recruitment produces a
+	one-percent increase in the reproduction number.
+	
+	\subsection{Sensitivity with Respect to $\beta$}
+	Differentiating,
+	\[
+	\frac{\partial\mathcal R_v}{\partial\beta}
+	=
+	-\frac{\alpha\Omega(\mu+\eta)}
+	{\mu(\mu+\eta+\nu)(\mu+\beta)^2}.
+	\]
+	Multiplying by $\beta/\mathcal R_v$ gives
+	\[
+	\boxed{
+		\Upsilon_\beta^{\mathcal R_v}
+		=-\frac{\beta}{\mu+\beta}.
+	}
+	\]
+	The negative sign indicates that increasing the
+	recovery rate reduces the reproduction number.
+	
+	\subsection{Sensitivity with Respect to $\nu$}
+	Differentiating,
+	\[
+	\frac{\partial\mathcal R_v}{\partial\nu}
+	=
+	-\frac{\alpha\Omega(\mu+\eta)}
+	{\mu(\mu+\beta)(\mu+\eta+\nu)^2}.
+	\]
+	Therefore,
+	\[
+	\boxed{
+		\Upsilon_\nu^{\mathcal R_v}
+		=-\frac{\nu}{\mu+\eta+\nu}.
+	}
+	\]
+	The negative index shows that increasing the
+	vaccination rate reduces the reproduction number.
+	
+	\subsection{Sensitivity with Respect to $\eta$}
+	Differentiating with respect to $\eta$,
+	\[
+	\begin{aligned}
+		\frac{\partial\mathcal R_v}{\partial\eta}
+		&=\frac{\alpha\Omega}{\mu(\mu+\beta)}
+		\frac{(\mu+\eta+\nu)-(\mu+\eta)}
+		{(\mu+\eta+\nu)^2}\\
+		&=\frac{\alpha\Omega\nu}
+		{\mu(\mu+\beta)(\mu+\eta+\nu)^2}.
+	\end{aligned}
+	\]
+	Multiplying by $\eta/\mathcal R_v$ gives
+	\[
+	\boxed{
+		\Upsilon_\eta^{\mathcal R_v}
+		=\frac{\eta\nu}
+		{(\mu+\eta)(\mu+\eta+\nu)}.
+	}
+	\]
+	This index is non-negative. It indicates that
+	increasing the rate at which vaccine-induced
+	immunity wanes increases the reproduction number.
+	
+	\subsection{Sensitivity with Respect to $\mu$}
+	Using logarithmic differentiation,
+	\[
+	\ln\mathcal R_v
+	=\ln\alpha+\ln\Omega+\ln(\mu+\eta)
+	-\ln\mu-\ln(\mu+\eta+\nu)-\ln(\mu+\beta).
+	\]
+	Differentiating with respect to $\mu$,
+	\[
+	\frac{1}{\mathcal R_v}
+	\frac{\partial\mathcal R_v}{\partial\mu}
+	=
+	\frac{1}{\mu+\eta}
+	-\frac{1}{\mu}
+	-\frac{1}{\mu+\eta+\nu}
+	-\frac{1}{\mu+\beta}.
+	\]
+	Multiplying by $\mu$,
+	\[
+	\Upsilon_\mu^{\mathcal R_v}
+	=
+	\frac{\mu}{\mu+\eta}-1
+	-\frac{\mu}{\mu+\eta+\nu}
+	-\frac{\mu}{\mu+\beta}.
+	\]
+	Combining the first and third terms,
+	\[
+	\frac{\mu}{\mu+\eta}
+	-\frac{\mu}{\mu+\eta+\nu}
+	=
+	\frac{\mu\nu}
+	{(\mu+\eta)(\mu+\eta+\nu)}.
+	\]
+	Hence,
+	\[
+	\boxed{
+		\Upsilon_\mu^{\mathcal R_v}
+		=-1-\frac{\mu}{\mu+\beta}
+		+\frac{\mu\nu}{(\mu+\eta)(\mu+\eta+\nu)}.
+	}
+	\]
+	The sign is determined by the parameter values.
+	
+	\subsection{Sensitivity with Respect to $\gamma$}
+	The reproduction number does not contain $\gamma$.
+	Therefore,
+	\[
+	\frac{\partial\mathcal R_v}{\partial\gamma}=0
+	\]
+	and
+	\[
+	\boxed{\Upsilon_\gamma^{\mathcal R_v}=0.}
+	\]
+	Thus, waning naturally acquired immunity does not
+	directly influence the reproduction number at the
+	disease-free equilibrium in this model.
+	
+	\section{Impact of Vaccination on Cholera Transmission}
+	The impact of vaccination on cholera transmission
+	will be assessed by investigating how changes in
+	the vaccination rate influence the reproduction
+	number and the population compartments.
+	
+	Recall that
+	\[
+	\mathcal R_v=
+	\mathcal R_0
+	\left(\frac{\mu+\eta}{\mu+\eta+\nu}\right).
+	\]
+	Differentiating with respect to $\nu$,
+	\[
+	\frac{\partial\mathcal R_v}{\partial\nu}
+	=
+	-\frac{\mathcal R_0(\mu+\eta)}
+	{(\mu+\eta+\nu)^2}.
+	\]
+	Since $\mathcal R_0>0$, $\mu+\eta>0$ and
+	$(\mu+\eta+\nu)^2>0$,
+	\[
+	\boxed{
+		\frac{\partial\mathcal R_v}{\partial\nu}<0.
+	}
+	\]
+	Therefore, increasing the vaccination rate
+	monotonically reduces the reproduction number
+	under vaccination.
+	
+	The impact of vaccination will also be investigated
+	numerically by considering different values of
+	$\nu$ while keeping the other model parameters
+	fixed. The resulting changes in the susceptible,
+	vaccinated, infected and recovered populations
+	will be compared. The following quantities will
+	be considered:
+	\begin{itemize}
+		\item Changes in the susceptible population
+		under different vaccination rates.
+		\item Changes in the vaccinated population
+		as the vaccination rate increases.
+		\item Changes in the infected population
+		under different vaccination scenarios.
+		\item Changes in the reproduction number
+		under vaccination.
+		\item The vaccination threshold required
+		to achieve $\mathcal R_v<1$.
+	\end{itemize}
+	This analysis will provide a mathematical
+	assessment of the impact of vaccination on
+	cholera transmission. -------------------------------------------------
+	\clearpage
+	\chapter*{References}
+	\addcontentsline{toc}{chapter}{References}
+	
+	\begin{enumerate}
+		\item Enserink, M., \& Kupferschmidt, K. (2020, March 25). Mathematics of life and death: How disease models shape national shutdowns and other pandemic policies. \textit{Science}. https://doi.org/10.1126/science.abb8814
+		
+		\item Feng, S., Feng, Z., Ling, C., Chang, C., \& Feng, Z. (2021). Prediction of the COVID-19 epidemic trends based on SEIR and AI models. \textit{PLoS ONE}, \textit{16}(1), Article e0245101. https://doi.org/10.1371/journal.pone.0245101
+		
+		\item Gavi, the Vaccine Alliance. (2023, January 16). \textit{Why cholera continues to threaten many African countries}. Vaccines Work. https://www.gavi.org/vaccineswork/why-cholera-continues-threaten-many-african-countries
+		
+		\item Mustapha, U. T., Qureshi, S., Yusuf, A., \& Hınçal, E. (2020). Fractional modeling for the spread of Hookworm infection under Caputo operator. \textit{Chaos, Solitons \& Fractals}, \textit{137}, Article 109878. https://doi.org/10.1016/j.chaos.2020.109878
+		
+		\item Osman, S., \& Makinde, O. D. (2018). A mathematical model for coinfection of listeriosis and anthrax diseases. \textit{International Journal of Mathematics and Mathematical Sciences}, \textit{2018}, Article 2460952. https://doi.org/10.1155/2018/2460952
+		
+		\item World Health Organization. (2021). \textit{Cholera: Key facts}. World Health Organization. https://www.who.int/news-room/fact-sheets/detail/cholera
+	\end{enumerate}
+	
+	
+\end{document}

@@ -1,0 +1,452 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{dkblue}{RGB}{20,55,100}
+\definecolor{codebg}{RGB}{245,245,245}
+\setbeamercolor{structure}{fg=dkblue}
+\setbeamercolor{frametitle}{bg=dkblue,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\lstset{
+ language=Python,
+ basicstyle=\ttfamily\scriptsize,
+ backgroundcolor=\color{codebg},
+ frame=single,
+ breaklines=true,
+ showstringspaces=false,
+ numbers=left,
+ numberstyle=\tiny,
+ keywordstyle=\color{blue},
+ commentstyle=\color{green!40!black},
+ stringstyle=\color{red!60!black},
+ columns=fullflexible
+}
+
+\title{CLASS IMBALANCE IN DATA ANALYTICS}
+\subtitle{Understanding, Identification and Handling Techniques}
+\author{Presented by: Marion AKINYI\\S084-01-1992/2023}
+\institute{DEDAN KIMATHI UNIVERSITY OF TECHNOLOGY\\
+Department of Mathematics and Physical Sciences\\
+BSMMP}
+\date{December 15, 2026}
+
+\begin{document}
+
+% 1
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% 2
+
+\begin{frame}{What is class imbalance?}
+	\begin{block}{Definition}
+		Class imbalance occurs when the observations belonging to one class are much more numerous than the observations belonging to another class in a classification dataset.
+	\end{block}
+	\begin{itemize}
+		\item The more frequent group is the \textbf{majority class}.
+		\item The less frequent group is the \textbf{minority class}.
+		
+	\end{itemize}
+	\[
+	\text{Imbalance ratio (IR)} =
+	\frac{\text{number of majority observations}}
+	{\text{number of minority observations}}
+	\]
+\end{frame}
+
+
+% 4
+\begin{frame}{Causes of class/Data imbalance}
+	\begin{enumerate}
+		\item \textbf{Natural prevalence:} some events are genuinely rare, such as serious equipment failures.
+		\item \textbf{Cost or difficulty of observation:} detecting a rare disease or investigating fraud may be expensive.
+		\item \textbf{Sampling design:} data collection may select ordinary cases more often than unusual cases.
+		\item \textbf{Label availability:} minority cases may take longer to verify or may be incorrectly labelled.
+		\item \textbf{Changing conditions:} new fraud patterns, diseases or customer behaviours may not yet be well represented.
+		\item \textbf{Data filtering:} cleaning or merging datasets can unintentionally remove rare observations.
+	\end{enumerate}
+\end{frame}
+
+
+\begin{frame}{Forms of Data imbalance}
+	\begin{itemize}
+		\item \textbf{extreme imbalance:}when minority class represents a very small portion eg 0.1 and minority 99.9
+		\item \textbf{Binary imbalance:} there are strictly two classes with one being greater
+		\item \textbf{Multiclass imbalance:}more than two classe but observations differ across.
+		\item \textbf{Moderate imbalance:} class sizes differ, but the minority class is still reasonably represented.
+		\item \textbf{within class imbalance:}occurs when different subgroups within the same class are represented unevenly
+	\end{itemize}
+\end{frame}
+
+% 5
+\begin{frame}{Consequences of Class Imbalance}
+Class imbalance can negatively affect the performance and reliability of machine learning models.
+\begin{enumerate}
+\item \textbf{Biased predictions:} Models may favor the majority class.
+\item \textbf{Low minority-class recall:} Important minority observations may go undetected.
+\item \textbf{Misleading accuracy:} A model may achieve high accuracy while performing poorly on the minority class.
+\item \textbf{Poor generalization:} The model may fail to recognize minority-class patterns in new observations.
+\item \textbf{Incorrect decisions:} Rare but important events may be overlooked.
+\end{enumerate}
+\textbf{Example:}
+
+A model that predicts every transaction as legitimate in a dataset containing 95\% legitimate transactions will achieve 95\% accuracy but detect no fraud.
+\end{frame}
+
+% 6
+
+\begin{frame}{Real-life applications}
+	\begin{itemize}
+		\item \textbf{Banking and payments:} fraudulent transactions are rare compared with legitimate transactions.
+		\item \textbf{Healthcare:} a particular disease or complication may affect a small proportion of patients.
+		\item \textbf{Cybersecurity:} malicious activity is less frequent than normal network traffic.
+		\item \textbf{Manufacturing:} defective products or machine failures may be uncommon.
+		\item \textbf{Telecommunications:} SIM-swap fraud and account takeover may be rare events.
+		\item \textbf{Environmental monitoring:} floods, fires or unusual pollution events may be infrequent.
+		\item \textbf{Customer analytics:} churn or response to a particular campaign may be a minority outcome.
+	\end{itemize}
+	
+\end{frame}
+
+\begin{frame}{Approaches to identifying class imbalance}
+	\begin{enumerate}
+		\item Identify the target variable (the class label to be predicted).
+		\item Count observations in every class
+		\item Calculate each class's percentage of the dataset.
+		\item Sort classes from most frequent to least frequent
+		\item Check whether the smallest classes have enough examples for training, validation and testing.
+	\end{enumerate}
+\end{frame}
+% 8
+\begin{frame}{Quantifying Class Imbalance}
+Class imbalance can be measured using several indicators.
+
+\textbf{1. Class proportion}
+\[
+P_i=\frac{N_i}{N}\times 100
+\]
+Where:
+\begin{itemize}
+\item \(N_i\) = Number of observations in class \(i\).
+\item \(N\) = Total number of observations.
+\end{itemize}
+
+\textbf{2. Imbalance Ratio (IR)}
+
+For binary classification:
+\[
+IR=\frac{N_{\text{majority}}}{N_{\text{minority}}}
+\]
+
+For example:
+\[
+IR=\frac{9500}{500}=19
+\]
+\end{frame}
+
+% 9
+\begin{frame}{Visualizing class imbalance}
+	Common visual tools:
+	\begin{itemize}
+		\item \textbf{Bar chart:} compares the number of records in each class.
+		\item \textbf{Percentage bar chart:} shows each class's share of the full dataset.
+		\item \textbf{Pie chart:} gives a quick view for a small number of classes, but precise comparisons are harder.
+		\item \textbf{Log-scale bar chart:} useful when class counts differ by several orders of magnitude.
+		\item \textbf{Feature plots by class:} histograms, boxplots or scatterplots can reveal overlap and minority-class structure.
+	\end{itemize}
+	
+\end{frame}
+
+% 10
+\begin{frame}{3. Approaches to Handling Class Imbalance}
+There are several approaches to handling imbalanced datasets.
+
+\begin{enumerate}
+\item \textbf{Resampling techniques}
+  \begin{itemize}
+  \item Oversampling.
+  \item Undersampling.
+  \end{itemize}
+\item \textbf{Algorithm-level approaches}
+  \begin{itemize}
+  \item Class weighting.
+  \item Cost-sensitive learning.
+  \end{itemize}
+\item \textbf{Ensemble approaches}
+  \begin{itemize}
+  \item Balanced Random Forest.
+  \item EasyEnsemble.
+  \end{itemize}
+\item \textbf{Decision threshold adjustment}
+  \begin{itemize}
+  \item Changing the classification threshold to improve minority-class detection.
+  \end{itemize}
+\end{enumerate}
+\end{frame}
+
+% 11
+\begin{frame}{Comparing the Major Approaches}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{2.1cm}XX}
+\toprule
+\textbf{Approach} & \textbf{How It Works} & \textbf{Main Limitation}\\
+\midrule
+Oversampling & Increases minority-class observations. & May cause overfitting, especially with simple duplication.\\
+Undersampling & Reduces majority-class observations. & May discard useful information.\\
+Class weighting & Assigns greater penalties to minority-class errors. & May require careful weight selection.\\
+Ensemble methods & Combines multiple classifiers to improve learning. & Can increase computational complexity.\\
+Threshold adjustment & Changes the probability cutoff for classification. & May increase false positives.\\
+\bottomrule
+\end{tabularx}
+\end{frame}
+
+% 12
+\begin{frame}{When to Use Different Approaches}
+\begin{itemize}
+\item \textbf{Oversampling:} Suitable when minority-class observations are limited but the dataset contains enough information to generate additional representative examples.
+\item \textbf{Undersampling:} Useful when the majority class is very large and contains redundant observations.
+\item \textbf{Class weighting:} Appropriate when the original dataset should be preserved without creating or deleting observations.
+\item \textbf{Ensemble methods:} Useful when a single classifier does not adequately capture minority-class patterns.
+\item \textbf{Threshold adjustment:} Appropriate when the model produces probabilities but the default classification threshold does not meet the application's requirements.
+\end{itemize}
+\end{frame}
+
+% 13
+\begin{frame}{4. Oversampling Techniques}
+Oversampling increases the number of minority-class observations to improve class representation.
+
+\textbf{Common techniques}
+\begin{enumerate}
+\item \textbf{Random Oversampling}
+
+Randomly duplicates existing minority-class observations until the desired class distribution is achieved.
+
+\item \textbf{SMOTE (Synthetic Minority Over-sampling Technique)}
+
+Generates synthetic minority observations by interpolating between existing minority-class observations and their nearest neighbours.
+
+\item \textbf{ADASYN}
+
+Adaptively generates more synthetic observations in minority-class regions that are more difficult to learn.
+\end{enumerate}
+\end{frame}
+
+% 14
+\begin{frame}{Understanding SMOTE}
+SMOTE generates synthetic observations rather than simply duplicating existing minority observations.
+
+The synthetic observation is calculated as:
+\[
+X_{\text{new}}=X_i+\lambda(X_{nn}-X_i)
+\]
+Where:
+\begin{itemize}
+\item \(X_i\) = An existing minority-class observation.
+\item \(X_{nn}\) = One of its minority-class nearest neighbours.
+\item \(\lambda\) = Random number between 0 and 1.
+\end{itemize}
+
+\textbf{Advantages}
+\begin{itemize}
+\item Reduces dependence on duplicated observations.
+\item Introduces additional minority-class examples.
+\item Can improve the model's ability to learn minority-class patterns.
+\end{itemize}
+
+\textbf{Limitations}
+\begin{itemize}
+\item Can generate noisy or unrealistic observations.
+\item May create overlapping class regions.
+\end{itemize}
+\end{frame}
+
+% 15
+\begin{frame}{Undersampling Techniques}
+Undersampling reduces the number of majority-class observations to obtain a more balanced dataset.
+
+\textbf{Common techniques}
+\begin{enumerate}
+\item \textbf{Random Undersampling}
+
+Randomly removes observations from the majority class.
+
+\item \textbf{Tomek Links}
+
+Identifies pairs of observations from different classes that are nearest neighbours and removes selected majority-class observations near class boundaries.
+
+\item \textbf{Edited Nearest Neighbours (ENN)}
+
+Removes observations whose class labels disagree with the labels of their nearest neighbours.
+
+\item \textbf{NearMiss}
+
+Selects majority-class observations based on their distances from minority-class observations.
+\end{enumerate}
+\end{frame}
+
+% 16
+\begin{frame}{Oversampling versus Undersampling}
+\scriptsize
+\begin{tabularx}{\textwidth}{p{2.3cm}XX}
+\toprule
+\textbf{Feature} & \textbf{Oversampling} & \textbf{Undersampling}\\
+\midrule
+Main operation & Adds minority observations. & Removes majority observations.\\
+Dataset size & Usually increases. & Usually decreases.\\
+Information loss & Generally retains original observations. & May discard useful majority information.\\
+Overfitting & Possible, especially with duplication. & Less likely from duplication, but information loss is possible.\\
+Computation & May increase training time. & May reduce training time.\\
+Examples & Random Oversampling, SMOTE, ADASYN. & Random Undersampling, Tomek Links, NearMiss.\\
+\bottomrule
+\end{tabularx}
+
+\end{frame}
+
+% 17
+\begin{frame}{5. Important Parameters in Imbalance Handling}
+Parameters control how imbalance-handling algorithms modify the training dataset.
+
+Important parameters include:
+\begin{enumerate}
+\item \texttt{sampling\_strategy}
+\item \texttt{k\_neighbors}
+\item \texttt{random\_state}
+\item \texttt{n\_neighbors}
+\item \texttt{class\_weight}
+\end{enumerate}
+
+\textbf{Their importance}
+\begin{itemize}
+\item Determine the final class distribution.
+\item Influence the number of synthetic observations.
+\item Affect which observations are removed or generated.
+\item Influence reproducibility.
+\item Affect the learning behaviour of classification models.
+\end{itemize}
+\end{frame}
+
+% 18
+\begin{frame}[fragile]{Parameter 1: sampling\_strategy}
+The \texttt{sampling\_strategy} parameter controls the desired class distribution after resampling.
+
+For binary classification, a float value in SMOTE or RandomUnderSampler represents the desired ratio:
+
+
+\textbf{Effect of parameter choice}
+\begin{itemize}
+\item A smaller ratio produces less balancing.
+\item A larger ratio produces more minority observations.
+\item A ratio of 1.0 targets equal class sizes.
+\end{itemize}
+\end{frame}
+
+% 19
+\begin{frame}[fragile]{Parameter 2: k\_neighbors}
+The \texttt{k\_neighbors} parameter determines the number of nearest minority-class neighbours considered when SMOTE generates synthetic observations.
+
+
+
+\textbf{Effect of parameter choice}
+\begin{itemize}
+\item Small values use fewer neighbours and generate observations from a more local neighbourhood.
+\item Larger values consider a wider neighbourhood and may produce more varied synthetic observations.
+\item Very large values may combine observations from different minority-class regions.
+\end{itemize}
+
+The selected value must be smaller than the number of available minority-class training observations.
+\end{frame}
+
+% 20
+\begin{frame}[fragile]{Parameter 3: random\_state}
+The \texttt{random\_state} parameter controls random operations during sampling.
+
+It is useful for ensuring reproducibility.
+
+}
+
+\textbf{Effect of parameter choice}
+\begin{itemize}
+\item Using the same random state generally produces the same sampling results.
+\item Changing the random state may produce different sampled observations.
+\item It helps in comparing models fairly.
+\end{itemize}
+
+\textbf{Note:} Random state does not control the degree of imbalance; it controls reproducibility of random operations.
+\end{frame}
+
+% 21
+\begin{frame}[fragile]{Parameter 4: class\_weight}
+Class weighting assigns different penalties to classification errors made on different classes.
+
+For example, a larger weight can be assigned to the minority class.
+
+For the balanced option, class weights are calculated approximately as:
+\[
+w_i=\frac{N}{K N_i}
+\]
+Where:
+\begin{itemize}
+\item \(N\) = Total number of training observations.
+\item \(K\) = Number of classes.
+\item \(N_i\) = Number of observations in class \(i\).
+\end{itemize}
+
+\textbf{Effect:} Minority-class errors receive greater penalties when the minority class has fewer observations.
+\end{frame}
+
+% 22
+
+
+% 23
+\begin{frame}{Evaluating the Effect of Imbalance Handling}
+After resampling, model performance should be evaluated using appropriate classification metrics.
+
+\textbf{Important evaluation metrics}
+
+\textbf{1. Accuracy}
+\[
+\text{Accuracy}=\frac{TP+TN}{TP+TN+FP+FN}
+\]
+
+\textbf{2. Precision}
+\[
+\text{Precision}=\frac{TP}{TP+FP}
+\]
+
+\textbf{3. Recall}
+\[
+\text{Recall}=\frac{TP}{TP+FN}
+\]
+
+\textbf{4. F1-score}
+\[
+F1=2\times\frac{\text{Precision}\times\text{Recall}}
+{\text{Precision}+\text{Recall}}
+\]
+\end{frame}
+
+
+
+% 25
+\begin{frame}{Important Considerations When Handling Imbalance}
+\begin{enumerate}
+\item Split the dataset into training and testing sets before applying resampling.
+\item Apply oversampling or undersampling only to the training set.
+\item Never resample the test set when evaluating performance on the original data distribution.
+\item Use stratified splitting to preserve class proportions across the training and test sets.
+\item Consider the cost of false positives and false negatives when selecting evaluation metrics.
+\item Compare different techniques rather than assuming that a balanced dataset always produces a better model.
+\end{enumerate}
+\end{frame}
+
+\end{document}
